@@ -44,7 +44,7 @@ posts = [
     },
 ]
 
-posts_dict = {post['id']: post for post in posts}
+posts_by_id = {post['id']: post for post in posts}
 
 
 def index(request):
@@ -53,11 +53,11 @@ def index(request):
     return render(request, template, context)
 
 
-def post_detail(request, id):
+def post_detail(request, post_id):
     template = 'blog/detail.html'
-    post = posts_dict.get(id)
+    post = posts_by_id.get(post_id)
     if post is None:
-        raise Http404(f'Пост с id={id} не найден')
+        raise Http404(f'Пост с post_id={post_id} не найден')
     context = {'post': post}
     return render(request, template, context)
 
